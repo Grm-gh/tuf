@@ -1,33 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Interactive Wall Calendar
 
-## Getting Started
+A polished calendar application built with Next.js, React, TypeScript, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+## Overview
+
+This project focuses on turning a standard calendar into a more tactile, aesthetic experience. The UI is designed to feel closer to a premium desk or wall calendar, while still supporting practical interactions like:
+
+- Month navigation
+- Light and dark theme switching
+- Date-range selection
+- Per-day notes
+- Monthly notes
+- Local persistence with `localStorage`
+
+## Why I Built It This Way
+
+### Visual direction
+
+I chose an editorial, glass-and-paper style rather than a plain dashboard layout. The goal was to make the interface feel more intentional and pleasant to use, with:
+
+- A framed calendar shell
+- A large seasonal hero panel
+- Softer surfaces and depth through gradients, borders, and blur
+- Clear visual hierarchy for navigation, notes, and calendar states
+
+### Technical choices
+
+- `Next.js` with the App Router for a straightforward modern React setup
+- `TypeScript` for safer component contracts and calendar interactions
+- `Tailwind CSS` for fast visual iteration and consistent styling
+- `Framer Motion` for subtle motion in the hero and controls
+- `date-fns` for lightweight date formatting and calendar logic
+
+### State and persistence
+
+- Theme state is managed through a small React context provider
+- Notes are stored in `localStorage`
+- Selection-specific notes and month notes use stable storage keys
+- The local storage hook uses `useSyncExternalStore` so updates stay consistent across the app
+
+## Project Structure
+
+Key files:
+
+- `app/page.tsx` - page shell and overall layout
+- `components/Calendar.tsx` - main calendar composition
+- `components/HeroImage.tsx` - visual hero section
+- `components/CalendarGrid.tsx` - weekday headers and day grid
+- `components/DayCell.tsx` - individual day interactions and note editing
+- `components/NotesPanel.tsx` - monthly and selection note areas
+- `hooks/useTheme.tsx` - theme provider and hook
+
+## Running Locally
+
+### Requirements
+
+- Node.js 18+ recommended
+- npm
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Lint the project
 
-## Learn More
+```bash
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Build for production
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
+
+- The app stores notes and theme preferences locally in the browser.
+- Because of that, data is not shared across devices or browsers.
+- Hero imagery is loaded from external image URLs, so network access is needed for those assets to appear.
+
+## Repository Link
+
+Add your public GitHub or GitLab repository URL here after publishing the project.
+
 
 ## Deploy on Vercel
 
